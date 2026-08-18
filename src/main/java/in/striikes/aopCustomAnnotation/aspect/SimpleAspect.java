@@ -20,7 +20,6 @@ public class SimpleAspect {
             long duration= end-start;
             System.out.println("Total duration :"+duration);
         }
-
     }
     
 }
