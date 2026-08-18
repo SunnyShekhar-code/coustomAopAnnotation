@@ -5,12 +5,14 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+import in.striikes.aopCustomAnnotation.aopAnnotation.TrackExecutionTime;
+
 @Component
 @Aspect
 public class SimpleAspect {
 
-    @Around("@annotation(in.striikes.aopCustomAnnotation.aopAnnotation.TrackExecutionTime)")
-    public Object trackExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable{
+    @Around("@annotation(trackExecutionTime)")  // type matching and binding form
+    public Object trackExecutionTime(ProceedingJoinPoint joinPoint,TrackExecutionTime trackExecutionTime) throws Throwable{
         System.out.println("method intercepted");
         long start=System.currentTimeMillis();
         try{

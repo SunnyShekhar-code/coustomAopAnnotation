@@ -22,6 +22,7 @@ public class StudentService {
 
     }
 
+    @TrackExecutionTime
     public String getStudent(String s){
         System.out.println(s);
         return s;
