@@ -21,6 +21,10 @@ public class SimpleAspect {
             long end=System.currentTimeMillis();
             long duration= end-start;
             System.out.println("Total duration :"+duration);
+
+            long warnThreshold=trackExecutionTime.warnAfter();
+            String operation=trackExecutionTime.operation();
+            
         }
         
     }

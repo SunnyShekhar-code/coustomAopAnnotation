@@ -18,7 +18,7 @@ public class StudentService {
 
     }
 
-    @TrackExecutionTime
+    @TrackExecutionTime(warnAfter = 1500,operation = "All Student data fetched")
     public String getStudent(String s){
         try{
             System.out.println(s);
