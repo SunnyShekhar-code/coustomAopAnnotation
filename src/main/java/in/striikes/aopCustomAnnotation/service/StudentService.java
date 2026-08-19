@@ -13,7 +13,13 @@ public class StudentService {
     @TrackExecutionTime(warnAfter = 2000,operation = "New Student created")
     public Student createStudent(Student student){
 
-        System.out.println("Student Saved");
+        try{
+            System.out.println("Student Saved");
+            Thread.sleep(1);
+
+        }catch(Exception e){}
+
+        
         return student;
 
     }

@@ -24,7 +24,15 @@ public class SimpleAspect {
 
             long warnThreshold=trackExecutionTime.warnAfter();
             String operation=trackExecutionTime.operation();
-            
+
+            if(operation.equals("")) operation=joinPoint.getSignature().getName();
+
+            if(duration>= warnThreshold){
+                System.out.println("Slow Operation Alert : "+"Time taken by "+operation+" "+ duration);
+            }else{
+                System.out.println("Operation completed : "+"Time taken by "+operation+" "+ duration);
+            }
+
         }
         
     }
