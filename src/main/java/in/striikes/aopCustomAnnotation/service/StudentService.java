@@ -10,12 +10,8 @@ import in.striikes.aopCustomAnnotation.dto.Student;
 @Service
 public class StudentService {
 
-    @TrackExecutionTime
+    @TrackExecutionTime(warnAfter = 2000,operation = "New Student created")
     public Student createStudent(Student student){
-
-        try{
-            Thread.sleep(2000);
-        }catch(Exception e){}
 
         System.out.println("Student Saved");
         return student;
@@ -24,7 +20,10 @@ public class StudentService {
 
     @TrackExecutionTime
     public String getStudent(String s){
-        System.out.println(s);
+        try{
+            System.out.println(s);
+            Thread.sleep(2000);
+        }catch(Exception e){}
         return s;
     }
     
